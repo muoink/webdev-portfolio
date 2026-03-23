@@ -1,0 +1,344 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@100;200;300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Lexend+Deca:wght@100..900&family=Young+Serif&display=swap");
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(254, 255, 246);
+}
+
+/* ===== แถบนำทาง ===== */
+
+header {
+    font-family: 'Young Serif';
+    padding: 25px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+ul a {
+    text-decoration: none;
+    color: black;
+}
+
+.page-links {
+    display: flex;
+    gap: 25px;
+    font-size: 1.2rem;
+}
+
+ul a:hover {
+    color: rgb(244, 95, 194);
+    transition: 0.3s;
+}
+
+.text-main-port:hover {
+    color: rgb(85, 163, 242);
+    transition: 0.3s;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== หัวข้อหน้า ===== */
+
+.headline {
+    background-color: black;
+    color: rgb(254, 255, 246);
+    border-radius: 48px;
+    padding: 8px 30px;
+    width: min-content;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.detail {
+    background-color: rgb(241, 237, 237);
+    border-radius: 48px;
+    padding: 8px 30px;
+    font-weight: 400;
+    font-size: 1.1rem;
+}
+
+.headline-container {
+    margin: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Lexend Deca';
+    align-items: center;
+}
+
+/* ===== Layout หลัก ===== */
+
+main {
+    display: grid;
+    grid-template-rows: auto;
+}
+
+/* ===== ตารางเรียน ===== */
+
+.timetable {
+    background-color: rgb(241, 237, 237);
+    padding: 5px;
+    margin: 15px 25px 0 25px;
+    border-radius: 16px;
+    font-family: 'Lexend Deca';
+    position: relative;
+}
+
+/* ดาวมุมตาราง */
+.timetable::before {
+    content: "\f005";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    bottom: -10px;
+    right: -25px;
+    font-size: 3rem;
+    color: #ffe53b;
+    transform: rotate(15deg);
+}
+
+.myTimetable {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 8px;
+}
+
+.myTimetable th,
+.myTimetable td {
+    padding: 8px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.course-card {
+    background-color: rgb(181, 212, 250);
+    transition: 0.2s;
+    color: rgb(11, 87, 163);
+}
+
+.course-card strong {
+    font-weight: 600;
+}
+
+.course-card:hover {
+    background-color: rgb(248, 255, 172);
+    color: rgb(244, 95, 194);
+    box-shadow: 1px 2px 15px rgba(182, 181, 90, 0.388);
+    transform: translateY(-2px);
+}
+
+.day, .time {
+    background-color: rgb(255, 194, 235);
+    font-weight: 600;
+    color: rgb(155, 32, 114);
+    width: 100%;
+}
+
+.course-detailed-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 15px 25px 0 25px;
+    gap: 10px;
+}
+
+.course-detailed-card {
+    padding: 20px;
+    line-height: 2;
+    background-color: rgb(241, 237, 237);
+    border-radius: 16px;
+    font-family: 'Lexend Deca';
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    transition: 0.2s;
+}
+
+.course-detailed-card:hover {
+    box-shadow: 2px 1px 8px rgba(85, 84, 45, 0.445);
+    transform: translateY(-2px);
+}
+
+.course-name {
+    grid-column: span 2;
+    font-weight: 600;
+    background-color: rgb(248, 255, 172);
+    border-radius: 32px;
+    padding: 6px 15px;
+    line-height: 1.4;
+}
+
+.course-name-busi {
+    grid-column: span 2;
+    font-weight: 600;
+    background-color: rgb(248, 255, 172);
+    border-radius: 16px;
+    padding: 6px 15px;
+    line-height: 1.4;
+}
+
+.credit {
+    text-align: end;
+    font-weight: 300;
+}
+
+.lecturer {
+    grid-column: span 3;
+    padding-left: 15px;
+    font-weight: 300;
+    line-height: 2.5;
+}
+
+.day-time-detailed-table {
+    margin-top: 5px;
+    grid-column: span 3;
+    background-color: rgb(255, 255, 255);
+    border-radius: 16px;
+    padding: 10px;
+    width: 100%;
+}
+
+.day-time-detailed-table thead :first-child,
+.day-time-detailed-table tbody :first-child {
+    text-align: left;
+    padding-left: 18px;
+}
+
+.room {
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+
+    /* ย่อ font-size + padding ให้ตารางพอดีหน้าจอ */
+    .myTimetable th,
+    .myTimetable td {
+        padding: 3px 2px;
+        font-size: 0.58rem;
+        line-height: 1.3;
+    }
+
+    .myTimetable td.day,
+    .myTimetable th:first-child {
+        min-width: 68px;
+        white-space: normal;
+        word-break: break-word;
+        font-size: 0.62rem;
+    }
+
+    .myTimetable {
+        border-spacing: 4px;
+    }
+
+    .course-detailed-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 767px) {
+
+    /* navbar เรียงแนวตั้ง */
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        font-size: 1rem;
+        padding: 0;
+    }
+
+    /* หัวข้อเรียงแนวตั้ง */
+    .headline-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .timetable {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        display: block;
+        width: 100%;
+    }
+
+    .myTimetable {
+        min-width: 1500px;
+        border-spacing: 5px;
+    }
+
+    .myTimetable th:first-child,
+    .myTimetable td:first-child {
+        width: 80px;
+    }
+
+    .myTimetable th.time,
+    .myTimetable td.day {
+        white-space: nowrap;
+        font-size: 0.65rem;
+        padding: 6px 4px;
+    }
+
+    .myTimetable .course-card {
+        white-space: normal;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        padding: 8px 4px;
+    }
+
+    .timetable::before {
+        display: none;
+    }
+
+    .course-detailed-container {
+        grid-template-columns: 1fr;
+    }
+
+    .course-detailed-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .course-name,
+    .course-name-busi,
+    .credit,
+    .lecturer,
+    .day-time-detailed-table {
+        grid-column: span 1;
+    }
+
+    .course-name,
+    .course-name-busi {
+        border-radius: 12px;
+    }
+
+    .credit {
+        text-align: left;
+        padding-left: 15px;
+    }
+
+    .lecturer {
+        line-height: 1.5;
+        padding-bottom: 5px;
+    }
+
+    .day-time-detailed-table th,
+    .day-time-detailed-table td {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        padding: 8px 5px;
+    }
+}
